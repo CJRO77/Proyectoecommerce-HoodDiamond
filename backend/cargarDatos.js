@@ -1,22 +1,30 @@
+
+
+
 require("dotenv").config();
 const mongoose = require("mongoose");
-const Producto = require("./models/Productos"); // Tu modelo
-const productosJSON = require("./productos.json"); // Tus datos actuales
+const Producto = require("./models/Productos");
+const productosJSON = require("./productos.json");
 
 mongoose
   .connect(process.env.MONGO_URI)
   .then(async () => {
-    console.log("Conectado para cargar datos...");
+    console.log("Conectado a MongoDB para actualizar descripciones...");
 
-    // Esto borra lo que haya antes para no duplicar (¡cuidado si ya tenías datos importantes!)
+    for (const producto of productosJSON) {
+      await Producto.updateOne(
+        { id: producto.id },
+        { $set: { description: producto.description } }
+      );
+    }
 
-    await Producto.deleteMany();
+    console.log("¡Descripciones actualizadas correctamente!");
 
-    // Esto inserta todo el JSON de una vez, es más eficiente que hacerlo uno por uno
-
-    await Producto.insertMany(productosJSON);
-
-    console.log("¡Datos cargados con éxito en MongoDB!");
-    process.exit();
+    await mongoose.disconnect();
+    process.exit(0);
   })
-  .catch((err) => console.error("Error al cargar:", err));
+  .catch(async (err) => {
+    console.error("Error al actualizar:", err);
+    await mongoose.disconnect();
+    process.exit(1);
+  });

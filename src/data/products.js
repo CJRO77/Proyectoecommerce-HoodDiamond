@@ -1,5 +1,5 @@
 
-// Archivo con la lista de productos disponibles en la tienda:título, precio, descripción, imagen, categoría y stock.
+/* Archivo: src/data/products.js */
 
 
 const products = [

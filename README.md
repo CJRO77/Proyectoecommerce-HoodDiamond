@@ -1,176 +1,191 @@
-🧢 Hood & Diamond
 
-📖 **Descripción**
+# 🧢 Hood & Diamond
 
-Hood & Diamond es un e-commerce desarrollado como proyecto personal y final del curso de Backend 1.
+E-commerce de gorras deportivas desarrollado con React, Node.js, Express y MongoDB Atlas.
 
-La aplicación permite:
+## 📖 Descripción
 
-Visualizar un catálogo de gorras deportivas.
-Filtrar productos por categoría.
-Consultar el detalle de cada producto.
-Administrar un carrito de compras.
-Actualizar el stock en tiempo real mediante MongoDB Atlas.
-Finalizar la compra mediante un proceso de Checkout, generando una orden en la base de datos.
+Hood & Diamond es una aplicación web de comercio electrónico desarrollada como proyecto de formación en programación.
 
-El proyecto fue desarrollado bajo una arquitectura Full Stack, utilizando React para el frontend y Node.js + Express para el backend.
+Permite explorar un catálogo de gorras deportivas, consultar sus características, administrar un carrito de compras y realizar pedidos mediante un proceso de checkout.
 
-🚀 **Tecnologías utilizadas**
+El proyecto utiliza una arquitectura Full Stack, con React para el frontend, Node.js y Express para el backend, y MongoDB Atlas como base de datos.
 
-# Frontend
+## 🚀 Tecnologías utilizadas
 
-React
-JavaScript (ES6)
-React Router DOM
-Bootstrap 5
-SweetAlert2
-React Icons
-CSS3
+### Frontend
+- React 19
+- JavaScript (ES6+)
+- Vite
+- React Router DOM
+- Bootstrap 5
+- React Bootstrap
+- CSS3
+- SweetAlert2
+- React Icons
 
-# Backend
+### Backend
+- Node.js
+- Express
+- MongoDB Atlas
+- Mongoose
+- CORS
+- Dotenv
 
-Node.js
-Express
-MongoDB Atlas
-Mongoose
-CORS
-Dotenv
-✨ **Funcionalidades**
+## ✨ Funcionalidades
 
-Catálogo de productos.
-Filtrado por categorías.
-Vista detallada de cada producto.
-Carrito de compras.
-Incremento y disminución de cantidades.
-Eliminación de productos (con confirmación).
-Actualización automática del stock.
-Persistencia de datos en MongoDB Atlas.
-Checkout de compra con generación de órdenes.
-API REST para administrar productos y órdenes.
-📂 Estructura del proyecto
+- Catálogo de 19 productos.
+- Filtrado de productos por categorías.
+- Vista detallada de cada producto.
+- Visualización de descripciones, precios y disponibilidad.
+- Carrito de compras con persistencia en localStorage.
+- Incremento y disminución de cantidades.
+- Eliminación de productos del carrito.
+- Control y actualización del stock mediante el backend.
+- Checkout con validación de datos del comprador.
+- Selección del método de pago.
+- Registro de órdenes en MongoDB Atlas.
+- API REST para gestionar productos y órdenes.
+- Diseño responsive para diferentes tamaños de pantalla.
+- Alertas y mensajes de confirmación mediante SweetAlert2.
 
-**Proyectoecommerce-HoodDiamond** 
+## 🗂️ Categorías de productos
+
+- Béisbol.
+- Automovilismo.
+- Baloncesto.
+
+## 📂 Estructura del proyecto
+
+```text
+Proyectoecommerce-HoodDiamond/
 │
-├── backend
-│   ├── models
+├── backend/
+│   ├── models/
 │   │   ├── Productos.js
 │   │   └── Orden.js
 │   ├── server.js
 │   ├── cargarDatos.js
 │   ├── productos.json
 │   ├── package.json
-│   ├── .env.example
-│   └── .env              (no se sube al repositorio)
+│   └── .env.example
 │
-├── public
+├── public/
+│   └── imgs/
 │
-├── src
-│   ├── components
-│   ├── service
+├── src/
+│   ├── components/
+│   ├── service/
 │   ├── App.jsx
 │   ├── main.jsx
-│   └── App.css
+│   ├── App.css
+│   └── index.css
 │
 ├── package.json
 └── README.md
+```
 
-⚙️ **Instalación**
+## ⚙️ Instalación
 
-Clonar el repositorio
+### 1. Clonar el repositorio
 
-bash
+```bash
 git clone https://github.com/CJRO77/Proyectoecommerce-HoodDiamond.git
+```
 
-Instalar dependencias
-
-# Frontend:
-
-bash
-npm install
-
-# Backend:
-
-bash
-cd backend
-npm install
-
-🌐 **Configuración de MongoDB Atlas**
-
-Dentro de la carpeta backend hay un archivo .env.example con la variable necesaria. Copialo y renombralo a .env:
-
-bash
-cd backend
-cp .env.example .env
-
-Luego editá .env y reemplazá el valor de ejemplo por tu cadena de conexión real de MongoDB Atlas:
-
-MONGO_URI=mongodb+srv://usuario:contraseña@cluster0.xxxxx.mongodb.net/HoodDiamond?appName=Cluster0
-
-Importante: el archivo .env no se incluye en el repositorio porque contiene información privada (está en .gitignore). Solo .env.example se sube, como plantilla.
-
-▶️ **Ejecutar el proyecto**
-
-# Backend
-
-bash
-cd backend
-npm start
-
-o
-
-bash
-node server.js
-
-Servidor disponible en: http://localhost:3000
-
-# Frontend
+### 2. Instalar dependencias del frontend
 
 Desde la carpeta principal:
 
-bash
+```bash
+npm install
+```
+
+### 3. Instalar dependencias del backend
+
+```bash
+cd backend
+npm install
+```
+
+## 🌐 Configuración de MongoDB Atlas
+
+Dentro de la carpeta `backend` se encuentra el archivo `.env.example`.
+
+Crear un archivo `.env` a partir de esa plantilla:
+
+```bash
+cp .env.example .env
+```
+
+Configurar la conexión a MongoDB Atlas:
+
+```env
+MONGO_URI=mongodb+srv://usuario:contraseña@cluster0.xxxxx.mongodb.net/hooddiamond
+```
+
+Reemplazar los datos de ejemplo por las credenciales y la dirección de conexión correspondientes.
+
+**Importante:** el archivo `.env` contiene información privada y no debe subirse al repositorio. El archivo `.env.example` funciona como plantilla de configuración.
+
+## ▶️ Ejecución del proyecto
+
+### Backend
+
+Desde la carpeta `backend`:
+
+```bash
+npm start
+```
+
+Servidor disponible en:
+
+http://localhost:3000
+
+### Frontend
+
+Desde la carpeta principal:
+
+```bash
 npm run dev
+```
 
-Aplicación disponible en: http://localhost:5173
+Aplicación disponible en:
 
-🔗 **Endpoints disponibles**
+http://localhost:5173
 
-Método	Endpoint	Descripción
-GET	/productos	Obtener todos los productos
-GET	/productos/:id	Obtener un producto por ID
-POST	/productos	Crear un producto
-PUT	/productos/:id	Actualizar un producto
-DELETE	/productos/:id	Eliminar un producto
-POST	/ordenes	Crear una nueva orden (checkout)
-GET	/ordenes	Obtener todas las órdenes registradas
+## 🔗 Endpoints de la API
 
-Estos endpoints permiten realizar el CRUD completo de productos, además de registrar y consultar órdenes de compra, todo almacenado en MongoDB Atlas.
+### Productos
 
-📦 **Dependencias principales**
+| Método | Endpoint | Descripción |
+|---|---|---|
+| GET | `/productos` | Obtener todos los productos |
+| GET | `/productos/:id` | Obtener un producto por ID |
+| POST | `/productos` | Crear un producto |
+| PUT | `/productos/:id` | Actualizar un producto |
+| DELETE | `/productos/:id` | Eliminar un producto |
 
-# Frontend
+### Órdenes
 
-React
-React Router DOM
-Bootstrap
-SweetAlert2
-React Icons
+| Método | Endpoint | Descripción |
+|---|---|---|
+| POST | `/ordenes` | Registrar una nueva orden |
+| GET | `/ordenes` | Consultar las órdenes registradas |
 
-# Backend
+## 🗄️ Base de datos
 
-Express
-Mongoose
-Dotenv
-CORS
+La aplicación utiliza MongoDB Atlas para almacenar la información de los productos y las órdenes de compra.
 
-👨‍💻 **Autor**
+La conexión y las operaciones sobre la base de datos se realizan mediante Mongoose.
 
-Carlos Jonathan Rodriguez Osorio
+El archivo `productos.json` contiene los datos iniciales del catálogo. El script `cargarDatos.js` permite actualizar las descripciones de los productos existentes sin reemplazar sus demás campos.
 
-Proyecto desarrollado como entrega final del curso de Backend 1
+## 👨‍💻 Autor
 
-📌 **Observaciones**
+**Carlos Jonathan Rodriguez Osorio**
 
-Este proyecto fue desarrollado con fines educativos para poner en práctica los conocimientos adquiridos durante el curso de Backend 1, integrando un frontend moderno con React, un backend construido con Express y una base de datos MongoDB Atlas mediante Mongoose.
+Proyecto desarrollado como parte de mi formación en desarrollo Full Stack.
 
 ## 📄 Licencia
 

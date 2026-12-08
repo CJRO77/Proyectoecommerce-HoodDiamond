@@ -2,6 +2,8 @@ import { useContext } from "react";
 import { CartContext } from "./CartContext";
 import { FaTrash } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { FaShoppingCart } from "react-icons/fa";
+
 
 function Cart() {
   const { cart, increase, decrease, removeFromCart } = useContext(CartContext);
@@ -15,9 +17,18 @@ function Cart() {
     <div className="cart-container-page">
       <h2>Resumen de compra</h2>
 
-      {cart.length === 0 ? (
-        <p>El carrito está vacío</p>
-      ) : (
+     {cart.length === 0 ? (
+  <div className="empty-cart">
+    <FaShoppingCart className="empty-cart-icon" />
+    <h3>¡Tu carrito está vacío!</h3>
+    <p>Todavía no agregaste productos a tu compra.</p>
+    <Link to="/">
+      <button className="btn btn-success">
+        Explorar productos
+      </button>
+    </Link>
+  </div>
+) : (
         cart.map(p => (
 
           // Usamos p._id como clave y para las funciones de aumento, disminución y eliminación
@@ -52,13 +63,17 @@ function Cart() {
         ))
       )}
 
-      <h3>Total: ${total.toLocaleString()}</h3>
-      
-      <Link to="/checkout">
-        <button className="btn btn-success">
-          Finalizar compra
-        </button>
-      </Link>
+     {cart.length > 0 && (
+  <>
+    <h3>Total: ${total.toLocaleString()}</h3>
+
+    <Link to="/checkout">
+      <button className="btn btn-success">
+        Finalizar compra
+      </button>
+    </Link>
+  </>
+)}
     </div>
   );
 }

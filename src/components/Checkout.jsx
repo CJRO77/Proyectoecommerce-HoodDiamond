@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { CartContext } from "./CartContext";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
@@ -6,6 +6,21 @@ import { useNavigate } from "react-router-dom";
 function Checkout() {
   const { cart, clearCart } = useContext(CartContext);
   const navigate = useNavigate(); 
+  const [compraProcesada, setCompraProcesada] = useState(false);
+
+useEffect(() => {
+  if (cart.length === 0 && !compraProcesada) {
+    Swal.fire({
+      title: "Carrito vacío",
+      text: "Agregá productos antes de finalizar tu compra.",
+      icon: "warning",
+      confirmButtonText: "Volver a la tienda",
+      confirmButtonColor: "#3483fa"
+    }).then(() => {
+      navigate("/");
+    });
+  }
+}, [cart.length, navigate, compraProcesada]);
 
   const [buyer, setBuyer] = useState({
     nombre: "",
@@ -80,11 +95,13 @@ function Checkout() {
         throw new Error("Error al guardar la orden en la base de datos");
       }
 
-      const data = await response.json();
-      
-      // Vaciar carrito después de guardar la orden
+    const data = await response.json();
 
-      clearCart();
+// Indicar que la compra se procesó correctamente
+setCompraProcesada(true);
+
+// Vaciar carrito después de guardar la orden
+clearCart();
 
       // Mostrar la alerta de éxito
 

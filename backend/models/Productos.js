@@ -1,4 +1,4 @@
-// models/Productos.js
+/* models/Productos.js */
 
 const mongoose = require("mongoose");
 
@@ -10,8 +10,17 @@ const productSchema = new mongoose.Schema(
     description: { type: String, trim: true },
     image: { type: String, required: true },
     category: { type: String, trim: true },
-    stock: { type: Number, default: 20 },
-  },
+    stock: {
+    type: Number,
+    default: 20,
+    min: 0,
+    validate: {
+    validator: Number.isInteger,
+    message: "El stock debe ser un número entero."
+  }
+}
+},
+
   {
     timestamps: true,
   },

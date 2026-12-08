@@ -40,9 +40,7 @@ if (!process.env.MONGO_URI) {
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("Conexión exitosa a MongoDB Atlas"))
-  .catch((err) =>
-    console.error(" Error de conexión a MongoDB:", err.message),
-  );
+  .catch((err) => console.error(" Error de conexión a MongoDB:", err.message));
 
 // Ruta de prueba básica
 
@@ -72,20 +70,48 @@ app.get("/productos/:id", async (req, res) => {
     res.json(producto);
   } catch (error) {
     console.error(error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        error: "ID inválido",
+        message: error.message,
+      });
+    }
+
     res.status(500).json({ error: "Error al buscar el producto" });
   }
 });
 
 // Crear nuevo producto
 
-app.post("/productos", async (req, res) => {
+// Crear nueva orden (checkout)
+
+app.post("/ordenes", async (req, res) => {
   try {
-    const nuevoProducto = new Producto(req.body);
-    await nuevoProducto.save();
-    res.status(201).json(nuevoProducto);
+    const nuevaOrden = new Orden(req.body);
+    await nuevaOrden.save();
+
+    res.status(201).json(nuevaOrden);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Error al crear producto" });
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        error: "Datos inválidos",
+        message: error.message,
+      });
+    }
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        error: "Tipo de dato inválido",
+        message: error.message,
+      });
+    }
+
+    res.status(500).json({
+      error: "Error al guardar la orden",
+    });
   }
 });
 
@@ -93,14 +119,30 @@ app.post("/productos", async (req, res) => {
 
 app.put("/productos/:id", async (req, res) => {
   try {
-   const producto = await Producto.findByIdAndUpdate(req.params.id, req.body, {
-  returnDocument: "after",
-});
+    const producto = await Producto.findByIdAndUpdate(req.params.id, req.body, {
+      returnDocument: "after",
+      runValidators: true,
+    });
     if (!producto)
       return res.status(404).json({ error: "Producto no encontrado" });
     res.json(producto);
   } catch (error) {
     console.error(error);
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        error: "Datos inválidos",
+        message: error.message,
+      });
+    }
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        error: "ID o dato inválido",
+        message: error.message,
+      });
+    }
+
     res.status(500).json({ error: "Error al actualizar producto" });
   }
 });
@@ -115,32 +157,15 @@ app.delete("/productos/:id", async (req, res) => {
     res.json({ message: "Producto eliminado" });
   } catch (error) {
     console.error(error);
+
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        error: "ID inválido",
+        message: error.message,
+      });
+    }
+
     res.status(500).json({ error: "Error al eliminar producto" });
-  }
-});
-
-// Crear nueva orden (checkout)
-
-app.post("/ordenes", async (req, res) => {
-  try {
-    const nuevaOrden = new Orden(req.body);
-    await nuevaOrden.save();
-    res.status(201).json(nuevaOrden);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Error al guardar la orden" });
-  }
-});
-
-// Obtener todas las órdenes (útil para un futuro panel de administración)
-
-app.get("/ordenes", async (req, res) => {
-  try {
-    const ordenes = await Orden.find();
-    res.json(ordenes);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Error al obtener las órdenes" });
   }
 });
 

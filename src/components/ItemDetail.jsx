@@ -3,6 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { CartContext } from "./CartContext";
 import Swal from "sweetalert2"; 
 
+
 function ItemDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -82,50 +83,58 @@ function ItemDetail() {
     return <h3>❌ Producto no encontrado</h3>;
   }
 
+ 
   return (
-    <div className="container mt-4 text-center">
-      <h2>{producto.title}</h2>
+    <div className="detail-container">
+      <div className="detail-card">
 
-      <img
-        src={`http://localhost:5173${producto.image}`}
-        alt={producto.title}
-        style={{
-          width: "100%",
-          maxWidth: "400px",
-          height: "300px",
-          objectFit: "cover",
-          borderRadius: "10px"
-        }}
-      />
+        <div className="detail-img">
+          <img
+            src={`http://localhost:5173${producto.image}`}
+            alt={producto.title}
+          />
+        </div>
 
-      <p>{producto.description}</p>
-      <h4>${producto.price?.toLocaleString()}</h4>
+        <div className="detail-info">
+          <h2>{producto.title}</h2>
 
-      <p style={{
-        fontWeight: "bold",
-        color: producto.stock === 0 ? "red" : "black"
-      }}>
-        {producto.stock > 0
-          ? `Stock disponible: ${producto.stock}`
-          : "❌ Producto agotado"}
-      </p>
+          <p className="detail-description">
+            {producto.description}
+          </p>
 
-      <div className="d-flex flex-column align-items-center gap-2 mt-3">
-        <button
-          className="btn btn-primary w-50"
-          onClick={handleAdd}
-          disabled={producto.stock === 0}
-        >
-          {producto.stock === 0 ? "Sin stock" : "Comprar"}
-        </button>
+          <p className="detail-price">
+            ${producto.price?.toLocaleString()}
+          </p>
 
-        <button
-          className="btn btn-outline-secondary w-50"
-          style={{ maxWidth: "250px" }}
-          onClick={() => navigate(-1)}
-        >
-          Volver
-        </button>
+          <p
+            style={{
+              fontWeight: "bold",
+              color: producto.stock === 0 ? "red" : "black"
+            }}
+          >
+            {producto.stock > 0
+              ? `Stock disponible: ${producto.stock}`
+              : "❌ Producto agotado"}
+          </p>
+
+          <button
+            className="btn btn-primary w-50"
+            onClick={handleAdd}
+            disabled={producto.stock === 0}
+          >
+            {producto.stock === 0 ? "Sin stock" : "Comprar"}
+          </button>
+
+          <div>
+            <button
+              className="btn btn-outline-secondary mt-3"
+              onClick={() => navigate(-1)}
+            >
+              Volver
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   );

@@ -10,11 +10,14 @@ import ItemDetail from "./components/ItemDetail";
 import Cart from "./components/Cart";
 import Checkout from "./components/Checkout";
 import { CartProvider } from "./components/CartContext";
+import Footer from "./components/Footer";
 
 function App() {
 
   return (
-     // Envolvemos toda la aplicación con el CartProvider para que el contexto esté disponible en todos los componentes
+
+    /* Componente App.jsx */
+     
     
    <CartProvider>
 
@@ -55,6 +58,8 @@ function App() {
           />
 
         </Routes>
+
+        <Footer />
 
       
 
